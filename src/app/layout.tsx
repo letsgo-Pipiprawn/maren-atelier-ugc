@@ -21,9 +21,9 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Maren Atelier — Editorial UGC Production Studio",
+  title: "Maren Lind — YouTube Filmmaker, Video Exhibition & Brand Partnerships",
   description:
-    "Natural-light 9:16 product reels, voiceover demos and hook variations filmed in Melbourne for skincare, fragrance and homeware brands.",
+    "Personal studio and media kit of Maren Lind (482K+ YouTube). Documentary tech & lifestyle films, native sponsorships, and vertical creative campaigns.",
 };
 
 export default function RootLayout({
@@ -33,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${instrumentSerif.variable} ${dmSans.variable}`}>
-      <body className="min-h-screen bg-[#F5F2EB] text-[#1A1A1A] font-sans antialiased">
+      <body className="min-h-screen bg-[#0B0B0B] text-[#F4F0E8] font-sans antialiased">
         <SmoothScroll>
           <Navbar />
           <main>{children}</main>

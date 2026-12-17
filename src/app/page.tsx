@@ -1,184 +1,168 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { VideoHero } from "@/components/VideoHero";
+import { VideoExhibition } from "@/components/VideoExhibition";
+import { PartnershipIndex } from "@/components/PartnershipIndex";
 import { Reveal } from "@/components/Reveal";
-import { WORK_ITEMS } from "@/data/site";
+import { BRAND_PARTNERS, AUDIENCE_GEO } from "@/data/creator";
 
 export default function HomePage() {
-  const featured = WORK_ITEMS.slice(0, 2);
-
   return (
     <>
-      {/* Section 1: Cinematic Video Hero */}
+      {/* Chapter 1: Monumental Cinema Video Hero */}
       <VideoHero />
 
-      {/* Section 2: Short Brand Statement */}
-      <section className="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
-        <Reveal>
-          <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:items-start">
-            <div className="md:col-span-4">
-              <p className="text-xs uppercase tracking-[0.2em] text-[#8C4A32]">
-                Studio Position
-              </p>
-            </div>
-            <div className="md:col-span-8">
-              <h2 className="font-serif text-4xl leading-[1.12] tracking-tight md:text-5xl">
-                Short-form product films shot in real morning light, never on a
-                sterile studio set.
-              </h2>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5A554E]">
-                Maren Atelier partners with skincare, fragrance and object
-                brands to produce tactile 9:16 reels structured for paid social
-                testing and organic retention.
-              </p>
-              <div className="mt-10 grid grid-cols-1 gap-6 border-t border-[rgba(26,26,26,0.14)] pt-8 sm:grid-cols-3">
-                <div>
-                  <p className="text-xs uppercase tracking-[0.16em] text-[#5A554E]">
-                    Turnaround
-                  </p>
-                  <p className="mt-1 font-serif text-2xl">5 Working Days</p>
-                </div>
-                <div>
-                  <p className="text-xs uppercase tracking-[0.16em] text-[#5A554E]">
-                    Format
-                  </p>
-                  <p className="mt-1 font-serif text-2xl">9:16 4K Masters</p>
-                </div>
-                <div>
-                  <p className="text-xs uppercase tracking-[0.16em] text-[#5A554E]">
-                    Starting Rate
-                  </p>
-                  <p className="mt-1 font-serif text-2xl">$320 / Concept</p>
-                </div>
-              </div>
-            </div>
+      {/* Chapter 2: Brand Partner Marquee + Creator Audience & Position (Warm Bone Contrast) */}
+      <section className="bg-[#F4F0E8] text-[#121212]">
+        <div className="overflow-hidden border-b border-[rgba(18,18,18,0.14)] py-5">
+          <div className="animate-marquee flex items-center gap-16 pr-16 text-xs uppercase tracking-[0.26em] text-[#5C574F]">
+            {[...BRAND_PARTNERS, ...BRAND_PARTNERS].map((brand, i) => (
+              <span key={`${brand}-${i}`} className="shrink-0">
+                {brand}
+              </span>
+            ))}
           </div>
-        </Reveal>
-      </section>
+        </div>
 
-      {/* Section 3: Selected Work & Services Preview (Asymmetric Editorial Grid) */}
-      <section className="border-t border-[rgba(26,26,26,0.14)] bg-[#EDE8DD]/60 py-24 md:py-32">
-        <div className="mx-auto max-w-6xl px-6 md:px-10">
-          <Reveal>
-            <div className="flex flex-col justify-between gap-6 pb-14 md:flex-row md:items-end">
-              <div>
-                <p className="text-xs uppercase tracking-[0.2em] text-[#8C4A32]">
-                  Selected Commissions
-                </p>
-                <h2 className="mt-3 font-serif text-4xl tracking-tight md:text-5xl">
-                  Recent vertical studies
-                </h2>
+        <div className="mx-auto max-w-7xl px-6 py-24 md:px-10 md:py-32">
+          <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:items-center">
+            <Reveal className="lg:col-span-5">
+              <div className="overflow-hidden bg-[#121212]">
+                <img
+                  src="/images/portrait-creator.jpg"
+                  alt="Maren Lind — YouTube Filmmaker & Creator"
+                  className="aspect-[3/4] w-full object-cover"
+                />
               </div>
-              <div className="flex items-center gap-8 text-xs uppercase tracking-[0.18em]">
-                <Link
-                  href="/work"
-                  className="inline-flex items-center gap-1.5 border-b border-[#1A1A1A] pb-1 hover:text-[#8C4A32] hover:border-[#8C4A32] transition-colors"
-                >
-                  Full archive
-                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-                </Link>
-                <Link
-                  href="/services"
-                  className="inline-flex items-center gap-1.5 border-b border-[rgba(26,26,26,0.3)] pb-1 text-[#5A554E] hover:text-[#1A1A1A] transition-colors"
-                >
-                  View rates
-                </Link>
+              <div className="mt-4 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#5C574F]">
+                <span>Maren Lind · Melbourne Studio</span>
+                <span>Est. 2021</span>
               </div>
-            </div>
-          </Reveal>
-
-          <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:items-start">
-            <Reveal className="md:col-span-7">
-              <Link href="/work" className="group block">
-                <div className="overflow-hidden bg-[#E2DDD2]">
-                  <img
-                    src={featured[0].image}
-                    alt={featured[0].title}
-                    className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-[rgba(26,26,26,0.14)] pb-4">
-                  <h3 className="font-serif text-2xl">{featured[0].title}</h3>
-                  <span className="text-xs uppercase tracking-[0.16em] text-[#5A554E]">
-                    {featured[0].category} · {featured[0].runtime}
-                  </span>
-                </div>
-              </Link>
             </Reveal>
 
-            <Reveal delay={0.12} className="md:col-span-5 md:mt-20">
-              <Link href="/work" className="group block">
-                <div className="overflow-hidden bg-[#E2DDD2]">
-                  <img
-                    src={featured[1].image}
-                    alt={featured[1].title}
-                    className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
+            <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
+              <p className="text-xs uppercase tracking-[0.22em] text-[#A65322]">
+                Audience &amp; Editorial Reach
+              </p>
+              <h2 className="mt-4 font-serif text-4xl leading-[1.06] tracking-tight md:text-6xl">
+                Built for viewers who actually care how things are made.
+              </h2>
+              <p className="mt-6 text-base leading-relaxed text-[#5C574F]">
+                Every week, half a million designers, founders and creative
+                professionals watch my deep-dive essays on cameras, creative
+                tools, and tactile everyday objects—creating an unusually
+                high-intent audience for brand partners.
+              </p>
+
+              {/* Verified Demographic Ledger */}
+              <div className="mt-10 border-t border-[rgba(18,18,18,0.16)] pt-8">
+                <div className="flex items-baseline justify-between text-xs uppercase tracking-[0.18em] text-[#5C574F]">
+                  <span>Top Audience Regions</span>
+                  <span>Core Age 25–34 (54%)</span>
                 </div>
-                <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-[rgba(26,26,26,0.14)] pb-4">
-                  <h3 className="font-serif text-2xl">{featured[1].title}</h3>
-                  <span className="text-xs uppercase tracking-[0.16em] text-[#5A554E]">
-                    {featured[1].category} · {featured[1].runtime}
-                  </span>
+                <div className="mt-5 space-y-3.5">
+                  {AUDIENCE_GEO.map((row) => (
+                    <div key={row.region}>
+                      <div className="flex justify-between text-xs">
+                        <span className="font-medium">{row.region}</span>
+                        <span className="font-mono text-[#5C574F]">
+                          {row.pct}%
+                        </span>
+                      </div>
+                      <div className="mt-1.5 h-[2px] w-full bg-[rgba(18,18,18,0.12)]">
+                        <div
+                          className="h-full bg-[#121212]"
+                          style={{ width: `${row.pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              </Link>
+              </div>
+
+              <div className="mt-10 flex items-center gap-8 text-xs uppercase tracking-[0.18em]">
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-1.5 border-b border-[#121212] pb-1 hover:text-[#A65322] hover:border-[#A65322] transition-colors"
+                >
+                  Studio &amp; Gear List
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                </Link>
+              </div>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Section 4: Credibility Proof (Restrained Editorial Quote & Categories) */}
-      <section className="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
-        <Reveal>
-          <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
-            <div className="md:col-span-4">
-              <p className="text-xs uppercase tracking-[0.2em] text-[#8C4A32]">
-                Production Note
-              </p>
-              <ul className="mt-6 space-y-2.5 text-sm text-[#5A554E]">
-                <li className="border-b border-[rgba(26,26,26,0.14)] pb-2.5">
-                  Skincare &amp; Botanical Formulation
-                </li>
-                <li className="border-b border-[rgba(26,26,26,0.14)] pb-2.5">
-                  Fine Fragrance &amp; Home Objects
-                </li>
-                <li className="border-b border-[rgba(26,26,26,0.14)] pb-2.5">
-                  Pantry, Beverage &amp; Daily Rituals
-                </li>
-              </ul>
-            </div>
-            <div className="md:col-span-8">
-              <blockquote className="font-serif text-3xl italic leading-snug text-[#1A1A1A] md:text-4xl">
-                &ldquo;Every parcel ships back as clean 4K masters, alternate
-                three-second hooks and still frames our media buyer can test the
-                same afternoon.&rdquo;
-              </blockquote>
-              <p className="mt-6 text-xs uppercase tracking-[0.18em] text-[#5A554E]">
-                Creative Director · Melbourne Skincare Partner
-              </p>
-            </div>
+      {/* Chapter 3: Interactive Dark Cinema Video Exhibition */}
+      <section className="bg-[#0B0B0B] py-24 text-[#F4F0E8] md:py-32">
+        <div className="mx-auto max-w-7xl px-6 md:px-10">
+          <VideoExhibition compact />
+          <div className="mt-14 flex justify-end">
+            <Link
+              href="/work"
+              className="inline-flex items-center gap-2 border-b border-[#F4F0E8]/40 pb-1.5 text-xs uppercase tracking-[0.2em] text-[#F4F0E8] hover:border-[#D4884E] hover:text-[#D4884E] transition-colors"
+            >
+              View complete video archive
+              <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+            </Link>
           </div>
-        </Reveal>
+        </div>
       </section>
 
-      {/* Section 5: Minimal Closing CTA */}
-      <section className="border-t border-[rgba(26,26,26,0.14)] bg-[#1A1A1A] text-[#F5F2EB]">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-10 px-6 py-24 md:flex-row md:items-end md:px-10 md:py-28">
-          <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-[#F5F2EB]/65">
-              Next Month&apos;s Calendar
+      {/* Chapter 4: Interactive Brand Partnerships & Sponsorship Index */}
+      <section className="bg-[#F4F0E8] py-24 text-[#121212] md:py-32">
+        <div className="mx-auto max-w-7xl px-6 md:px-10">
+          <Reveal>
+            <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div>
+                <p className="text-xs uppercase tracking-[0.22em] text-[#A65322]">
+                  Collaboration Formats
+                </p>
+                <h2 className="mt-3 font-serif text-5xl leading-[0.98] tracking-tight md:text-7xl">
+                  Partner with the studio
+                </h2>
+              </div>
+              <p className="max-w-sm text-sm leading-relaxed text-[#5C574F]">
+                Hover or tap any format to inspect deliverables, expected reach,
+                and transparent starting rates.
+              </p>
+            </div>
+          </Reveal>
+
+          <PartnershipIndex />
+        </div>
+      </section>
+
+      {/* Chapter 5: Monumental Closing CTA */}
+      <section className="border-t border-white/12 bg-[#0B0B0B] text-[#F4F0E8]">
+        <div className="mx-auto max-w-7xl px-6 py-28 md:px-10 md:py-36">
+          <Reveal>
+            <p className="text-xs uppercase tracking-[0.22em] text-[#D4884E]">
+              Q1–Q2 Booking Calendar Open
             </p>
-            <h2 className="mt-4 max-w-xl font-serif text-4xl leading-tight md:text-6xl">
-              Reserve a daylight shoot window.
+            <h2 className="mt-6 font-serif text-[clamp(3.2rem,8.4vw,8.4rem)] leading-[0.92] tracking-[-0.025em]">
+              Let&apos;s make something
+              <span className="block italic text-[#D4884E]">
+                worth watching.
+              </span>
             </h2>
-          </div>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-3 border border-[#F5F2EB] bg-[#F5F2EB] px-8 py-4 text-xs font-medium uppercase tracking-[0.18em] text-[#1A1A1A] transition-colors hover:bg-transparent hover:text-[#F5F2EB]"
-          >
-            Send a brief
-            <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-          </Link>
+            <div className="mt-12 flex flex-wrap items-center gap-6">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-3 border border-[#F4F0E8] bg-[#F4F0E8] px-8 py-4 text-xs font-medium uppercase tracking-[0.18em] text-[#0B0B0B] transition-colors hover:border-[#D4884E] hover:bg-[#D4884E]"
+              >
+                Book a sponsorship slot
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-2 border-b border-white/35 pb-1 text-xs uppercase tracking-[0.18em] text-[#F4F0E8]/85 hover:border-[#D4884E] hover:text-[#D4884E] transition-colors"
+              >
+                Estimate campaign budget
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
     </>

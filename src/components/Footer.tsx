@@ -1,72 +1,75 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[rgba(26,26,26,0.14)] bg-[#F5F2EB] text-[#1A1A1A]">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:px-10 md:py-24">
+    <footer className="border-t border-white/12 bg-[#0B0B0B] text-[#F4F0E8]">
+      <div className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-24">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <Link href="/" className="font-serif text-3xl tracking-tight">
-              Maren Atelier
+            <Link href="/" className="font-serif text-4xl tracking-tight">
+              Maren Lind
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#5A554E]">
-              Independent UGC production studio filming natural-light product
-              reels for skincare, fragrance and homeware brands.
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#9A958C]">
+              Independent YouTube filmmaker &amp; creative studio producing
+              documentary tech essays, brand integrations and high-retention
+              vertical films from Melbourne.
             </p>
           </div>
 
           <div className="md:col-span-3">
-            <p className="text-xs uppercase tracking-[0.18em] text-[#5A554E]">
-              Index
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#9A958C]">
+              Navigation
             </p>
-            <ul className="mt-4 space-y-3 text-sm">
+            <ul className="mt-5 space-y-3 text-sm text-[#F4F0E8]/85">
               <li>
-                <Link href="/" className="hover:text-[#8C4A32] transition-colors">
+                <Link href="/" className="hover:text-[#D4884E] transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/work" className="hover:text-[#8C4A32] transition-colors">
-                  Selected Work
+                <Link href="/work" className="hover:text-[#D4884E] transition-colors">
+                  Video Exhibition
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-[#8C4A32] transition-colors">
-                  Services &amp; Rates
+                <Link href="/services" className="hover:text-[#D4884E] transition-colors">
+                  Partnerships &amp; Rates
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-[#8C4A32] transition-colors">
-                  About Studio
+                <Link href="/about" className="hover:text-[#D4884E] transition-colors">
+                  About &amp; Studio Gear
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-[#8C4A32] transition-colors">
-                  Contact
+                <Link href="/contact" className="hover:text-[#D4884E] transition-colors">
+                  Book a Campaign
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="md:col-span-4">
-            <p className="text-xs uppercase tracking-[0.18em] text-[#5A554E]">
-              Direct Booking
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#9A958C]">
+              Brand Partnerships
             </p>
             <a
-              href="mailto:hello@marenatelier.example"
-              className="mt-4 block font-serif text-2xl italic underline decoration-[#8C4A32]/60 underline-offset-4 hover:text-[#8C4A32] transition-colors"
+              href="mailto:partnerships@marenlind.example"
+              className="mt-5 inline-flex items-center gap-2 font-serif text-2xl italic text-[#F4F0E8] underline decoration-[#D4884E] underline-offset-4 hover:text-[#D4884E] transition-colors"
             >
-              hello@marenatelier.example
+              partnerships@marenlind.example
+              <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
             </a>
-            <p className="mt-4 text-sm text-[#5A554E]">
-              Collingwood, Melbourne · Shipping worldwide
+            <p className="mt-4 text-xs uppercase tracking-[0.16em] text-[#9A958C]">
+              Melbourne · Tokyo · Worldwide Campaigns
             </p>
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col justify-between gap-4 border-t border-[rgba(26,26,26,0.14)] pt-8 text-xs text-[#5A554E] sm:flex-row">
-          <span>&copy; 2027 Maren Atelier. All rights reserved.</span>
-          <span>9:16 4K Daylight Production · Five-Day Turnaround</span>
+        <div className="mt-16 flex flex-col justify-between gap-4 border-t border-white/12 pt-8 text-xs text-[#9A958C] sm:flex-row">
+          <span>&copy; 2027 Maren Lind Studio. All rights reserved.</span>
+          <span>YouTube · Instagram · TikTok · Direct Licensing</span>
         </div>
       </div>
     </footer>

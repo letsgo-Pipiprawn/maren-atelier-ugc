@@ -1,86 +1,87 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
-
-const STUDIO_KIT = [
-  { label: "Camera", value: "4K 30fps / 60fps vertical masters, natural log profile" },
-  { label: "Audio", value: "Wireless lapel microphone + room-tone direct capture" },
-  { label: "Lighting", value: "North-facing Melbourne window daylight & linen diffusion" },
-  { label: "Surfaces", value: "Honed travertine, smoked oak, raw plaster & stoneware" },
-];
+import { STUDIO_GEAR } from "@/data/creator";
 
 export default function AboutPage() {
   return (
-    <div className="pt-32 pb-24 md:pt-40 md:pb-32">
-      <div className="mx-auto max-w-6xl px-6 md:px-10">
-        <div className="grid grid-cols-1 gap-14 md:grid-cols-12 md:items-start">
-          <Reveal className="md:col-span-5">
-            <div className="overflow-hidden bg-[#E2DDD2]">
+    <div className="min-h-screen bg-[#0B0B0B] pt-36 pb-28 text-[#F4F0E8] md:pt-44">
+      <div className="mx-auto max-w-7xl px-6 md:px-10">
+        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:items-start">
+          <Reveal className="lg:col-span-5">
+            <div className="overflow-hidden border border-white/12 bg-[#141414]">
               <img
                 src="/images/portrait-creator.jpg"
-                alt="Maren Lind in sunlit Melbourne apartment studio"
+                alt="Maren Lind portrait"
                 className="aspect-[3/4] w-full object-cover"
               />
             </div>
           </Reveal>
 
-          <Reveal delay={0.1} className="md:col-span-6 md:col-start-7">
-            <p className="text-xs uppercase tracking-[0.2em] text-[#8C4A32]">
+          <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
+            <p className="text-xs uppercase tracking-[0.22em] text-[#D4884E]">
               About Maren Lind
             </p>
-            <h1 className="mt-4 font-serif text-5xl leading-[1.08] tracking-tight md:text-6xl">
-              Quiet, tactile product storytelling filmed at home.
+            <h1 className="mt-4 font-serif text-5xl leading-[1.02] tracking-tight md:text-6xl">
+              Cinema-grade storytelling with the honesty of an independent
+              channel.
             </h1>
-            <div className="mt-8 space-y-5 text-base leading-relaxed text-[#5A554E]">
+            <div className="mt-8 space-y-5 text-base leading-relaxed text-[#9A958C]">
               <p>
-                Maren Atelier is an independent Melbourne UGC studio founded by
-                Maren Lind. After five years art-directing print lookbooks and
-                packaging shoots, I moved into short-form vertical video to give
-                modern consumer brands ad creative that feels editorial rather
-                than shouty.
+                Started in 2021 from a single desk in Melbourne, my YouTube
+                channel has grown to 482,000+ subscribers and 18.4M annual views
+                by treating everyday creative tools, cameras, and lifestyle
+                products with documentary curiosity instead of hype.
               </p>
               <p>
-                Every commission is filmed in natural morning light inside a
-                sunlit Collingwood apartment—pairing calm pacing, tactile sound
-                design and clear three-second hooks that hold attention in paid
-                feeds.
+                Every brand integration is scripted, shot, and graded in-house
+                using full-frame cinema cameras and calibrated tungsten light—so
+                sponsored chapters earn the same viewer retention as organic
+                episodes.
               </p>
             </div>
 
-            <dl className="mt-12 border-t border-[rgba(26,26,26,0.14)]">
-              {STUDIO_KIT.map((row) => (
-                <div
-                  key={row.label}
-                  className="grid grid-cols-1 gap-1 border-b border-[rgba(26,26,26,0.14)] py-4 sm:grid-cols-12"
-                >
-                  <dt className="text-xs uppercase tracking-[0.16em] text-[#5A554E] sm:col-span-4">
-                    {row.label}
-                  </dt>
-                  <dd className="text-sm sm:col-span-8">{row.value}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="mt-12 border-t border-white/15 pt-8">
+              <p className="text-xs uppercase tracking-[0.2em] text-[#D4884E]">
+                In-House Production Kit
+              </p>
+              <dl className="mt-5 divide-y divide-white/12 border-b border-white/12">
+                {STUDIO_GEAR.map((g) => (
+                  <div
+                    key={g.label}
+                    className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-12"
+                  >
+                    <dt className="text-xs uppercase tracking-[0.16em] text-[#9A958C] sm:col-span-4">
+                      {g.label}
+                    </dt>
+                    <dd className="text-sm text-[#F4F0E8] sm:col-span-8">
+                      {g.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
 
             <Link
               href="/contact"
-              className="mt-10 inline-flex items-center gap-2 border border-[#1A1A1A] bg-[#1A1A1A] px-7 py-3.5 text-xs uppercase tracking-[0.18em] text-[#F5F2EB] transition-colors hover:bg-transparent hover:text-[#1A1A1A]"
+              className="mt-10 inline-flex items-center gap-2 border border-[#F4F0E8] bg-[#F4F0E8] px-7 py-4 text-xs font-medium uppercase tracking-[0.18em] text-[#0B0B0B] transition-colors hover:border-[#D4884E] hover:bg-[#D4884E]"
             >
-              Start a brief
+              Inquire for Q1–Q2
               <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
             </Link>
           </Reveal>
         </div>
 
         <Reveal className="mt-24">
-          <div className="overflow-hidden bg-[#E2DDD2]">
+          <div className="overflow-hidden border border-white/12">
             <img
-              src="/images/work-studio.jpg"
-              alt="Minimalist natural-light filming desk by window"
-              className="aspect-[16/9] w-full object-cover"
+              src="/images/yt-film-desk.jpg"
+              alt="Dark walnut YouTube cinema production desk"
+              className="aspect-[16/8.5] w-full object-cover"
             />
           </div>
-          <p className="mt-4 text-xs uppercase tracking-[0.18em] text-[#5A554E]">
-            Collingwood Apartment Studio · Morning Window Daylight
+          <p className="mt-4 text-xs uppercase tracking-[0.18em] text-[#9A958C]">
+            Melbourne Main Studio · Sony FX3 Overhead &amp; Desk Rig
           </p>
         </Reveal>
       </div>

@@ -1,33 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --alabaster: #F5F2EB;
-  --linen: #EDE8DD;
-  --charcoal: #1A1A1A;
-  --muted: #5A554E;
-  --accent: #8C4A32;
-  --hairline: rgba(26, 26, 26, 0.14);
+  --obsidian: #0B0B0B;
+  --obsidian-soft: #141414;
+  --bone: #F4F0E8;
+  --bone-soft: #EAE4D7;
+  --ink: #121212;
+  --muted-dark: #9A958C;
+  --muted-light: #5C574F;
+  --amber: #D4884E;
 }
 
 @theme inline {
-  --color-alabaster: var(--alabaster);
-  --color-linen: var(--linen);
-  --color-charcoal: var(--charcoal);
-  --color-muted: var(--muted);
-  --color-accent: var(--accent);
-  --color-hairline: var(--hairline);
   --font-serif: var(--font-instrument-serif), Georgia, serif;
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
 }
 
 html {
-  background-color: var(--alabaster);
-  color: var(--charcoal);
+  background-color: var(--obsidian);
+  color: var(--bone);
 }
 
 body {
-  background-color: var(--alabaster);
-  color: var(--charcoal);
+  background-color: var(--obsidian);
+  color: var(--bone);
   font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -35,6 +31,31 @@ body {
 }
 
 ::selection {
-  background-color: #1A1A1A;
-  color: #F5F2EB;
+  background-color: #D4884E;
+  color: #0B0B0B;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
 }
