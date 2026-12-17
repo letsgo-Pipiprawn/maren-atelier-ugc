@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+:root {
+  --alabaster: #F5F2EB;
+  --linen: #EDE8DD;
+  --charcoal: #1A1A1A;
+  --muted: #5A554E;
+  --accent: #8C4A32;
+  --hairline: rgba(26, 26, 26, 0.14);
+}
+
+@theme inline {
+  --color-alabaster: var(--alabaster);
+  --color-linen: var(--linen);
+  --color-charcoal: var(--charcoal);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-hairline: var(--hairline);
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  background-color: var(--alabaster);
+  color: var(--charcoal);
+}
+
+body {
+  background-color: var(--alabaster);
+  color: var(--charcoal);
+  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #1A1A1A;
+  color: #F5F2EB;
+}
