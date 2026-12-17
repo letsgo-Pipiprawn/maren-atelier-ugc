@@ -44,7 +44,7 @@ export function VideoHero() {
               src="/hero-poster.jpg"
               alt="Maren Lind filming inside dark walnut cinema studio"
               fetchPriority="high"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-[75%_10%]"
             />
           ) : (
             <video
@@ -54,7 +54,7 @@ export function VideoHero() {
               playsInline
               preload="metadata"
               poster="/hero-poster.jpg"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-[75%_10%]"
             >
               <source src="/hero-bg.mp4" type="video/mp4" />
             </video>
@@ -173,7 +173,7 @@ export function VideoHero() {
                   controls
                   playsInline
                   poster="/hero-poster.jpg"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-[75%_10%]"
                 >
                   <source src="/hero-bg.mp4" type="video/mp4" />
                 </video>
