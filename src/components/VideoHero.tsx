@@ -16,9 +16,9 @@ export function VideoHero() {
     offset: ["start start", "end start"],
   });
 
-  const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.14]);
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, 80]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.15]);
+  const videoY = useTransform(scrollYProgress, [0, 1], [0, 48]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, 64]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.15]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -34,65 +34,81 @@ export function VideoHero() {
         ref={containerRef}
         className="relative flex min-h-screen w-full flex-col justify-between overflow-hidden bg-[#0B0B0B] text-[#F4F0E8]"
       >
-        {/* Scroll-scrubbed full-bleed cinematic showreel */}
+        {/* Resolution-proof right-stage 16:9 cinema canvas anchored below navbar (never clips subject headroom) */}
         <motion.div
-          style={reducedMotion ? undefined : { scale: videoScale }}
-          className="absolute inset-0 will-change-transform"
+          style={reducedMotion ? undefined : { y: videoY }}
+          className="pointer-events-none absolute inset-x-0 top-16 bottom-20 flex items-center justify-end overflow-hidden md:top-20"
         >
-          {reducedMotion ? (
-            <img
-              src="/hero-poster.jpg"
-              alt="Maren Lind filming inside dark walnut cinema studio"
-              fetchPriority="high"
-              className="h-full w-full object-cover object-[75%_10%]"
+          <div className="relative h-full w-full md:w-[76%] lg:w-[68%]">
+            {reducedMotion ? (
+              <img
+                src="/hero-poster.jpg?v=3"
+                alt="Maren Lind filming inside dark walnut cinema studio"
+                fetchPriority="high"
+                className="h-full w-full object-cover object-top"
+              />
+            ) : (
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                poster="/hero-poster.jpg?v=3"
+                className="h-full w-full object-cover object-top"
+              >
+                <source src="/hero-bg.mp4?v=3" type="video/mp4" />
+              </video>
+            )}
+
+            {/* Seamless 4-edge obsidian feathering so video melts into #0B0B0B with zero hard box */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-r from-[#0B0B0B] via-[#0B0B0B]/55 via-30% to-transparent"
             />
-          ) : (
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              poster="/hero-poster.jpg"
-              className="h-full w-full object-cover object-[75%_10%]"
-            >
-              <source src="/hero-bg.mp4" type="video/mp4" />
-            </video>
-          )}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-transparent via-25% to-[#0B0B0B]/60"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#0B0B0B] to-transparent"
+            />
+          </div>
         </motion.div>
 
-        {/* Editorial dark scrim */}
+        {/* Subtle mobile readability scrim */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-[#0B0B0B]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0B0B] via-[#0B0B0B]/35 to-transparent md:hidden"
         />
 
         {/* Top spacer for fixed navbar */}
         <div className="h-24" />
 
-        {/* Monumental editorial masthead */}
+        {/* Monumental editorial masthead anchored in left safe zone */}
         <motion.div
           style={
             reducedMotion ? undefined : { y: contentY, opacity: contentOpacity }
           }
           className="relative z-10 mx-auto w-full max-w-7xl px-6 py-12 md:px-10"
         >
-          <div className="inline-flex items-center gap-2.5 border border-white/20 bg-black/35 px-4 py-1.5 backdrop-blur-sm">
+          <div className="inline-flex items-center gap-2.5 border border-white/20 bg-black/45 px-4 py-1.5 backdrop-blur-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-[#D4884E]" />
             <span className="text-[11px] uppercase tracking-[0.22em] text-[#F4F0E8]/90">
               Booking Q1–Q2 Brand Sponsorships
             </span>
           </div>
 
-          <h1 className="mt-6 font-serif text-[clamp(4.2rem,11.2vw,11rem)] leading-[0.88] tracking-[-0.03em] text-[#F4F0E8]">
+          <h1 className="mt-6 max-w-4xl font-serif text-[clamp(3.8rem,9.2vw,9.4rem)] leading-[0.9] tracking-[-0.03em] text-[#F4F0E8]">
             Films that make
             <span className="block italic text-[#D4884E]">
               products iconic.
             </span>
           </h1>
 
-          <div className="mt-10 flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-            <p className="max-w-md text-sm leading-relaxed text-[#F4F0E8]/80 md:text-base">
+          <div className="mt-10 flex flex-col items-start gap-8">
+            <p className="max-w-md text-sm leading-relaxed text-[#F4F0E8]/82 md:text-base">
               YouTube filmmaker &amp; creative director crafting documentary
               essays, native brand integrations, and high-retention vertical
               campaigns for design-led tech and lifestyle brands.
@@ -109,7 +125,7 @@ export function VideoHero() {
               </button>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 border border-white/35 bg-black/30 px-7 py-4 text-xs uppercase tracking-[0.18em] text-[#F4F0E8] backdrop-blur-sm transition-colors hover:border-[#F4F0E8]"
+                className="inline-flex items-center gap-2 border border-white/35 bg-black/40 px-7 py-4 text-xs uppercase tracking-[0.18em] text-[#F4F0E8] backdrop-blur-sm transition-colors hover:border-[#F4F0E8]"
               >
                 Media Kit &amp; Rates
                 <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
@@ -119,7 +135,7 @@ export function VideoHero() {
         </motion.div>
 
         {/* Bottom live channel ledger */}
-        <div className="relative z-10 border-t border-white/15 bg-black/45 backdrop-blur-md">
+        <div className="relative z-10 border-t border-white/15 bg-[#0B0B0B]/80 backdrop-blur-md">
           <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-white/12 px-6 md:grid-cols-4 md:px-10">
             {CHANNEL_STATS.map((stat) => (
               <div key={stat.label} className="py-5 pr-4 pl-4 first:pl-0">
@@ -172,10 +188,10 @@ export function VideoHero() {
                   loop
                   controls
                   playsInline
-                  poster="/hero-poster.jpg"
-                  className="h-full w-full object-cover object-[75%_10%]"
+                  poster="/hero-poster.jpg?v=3"
+                  className="h-full w-full object-cover"
                 >
-                  <source src="/hero-bg.mp4" type="video/mp4" />
+                  <source src="/hero-bg.mp4?v=3" type="video/mp4" />
                 </video>
               </div>
             </motion.div>
